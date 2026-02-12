@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Anniversary</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            font-size: 80px;
+            color: #e74c3c;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .years {
+            color: #667eea;
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .quote {
+            font-size: 1.3em;
+            color: #34495e;
+            line-height: 1.8;
+            font-style: italic;
+            margin: 40px 0;
+            padding: 30px;
+            border-left: 4px solid #e74c3c;
+            background: rgba(103, 126, 234, 0.05);
+            border-radius: 10px;
+        }
+
+        .message {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-top: 30px;
+        }
+
+        .question {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin: 40px 0 30px 0;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 15px 50px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-yes:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            color: white;
+        }
+
+        .btn-no:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(238, 9, 121, 0.4);
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #667eea;
+            font-style: italic;
+        }
+
+        .decorative-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e74c3c, transparent);
+            margin: 30px auto;
+        }
+
+        .response-message {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            display: none;
+        }
+
+        .response-message.show {
+            display: block;
+            animation: slideIn 0.5s ease-in;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .response-success {
+            background: rgba(17, 153, 142, 0.1);
+            color: #11998e;
+            border: 2px solid #11998e;
+        }
+
+        .response-error {
+            background: rgba(238, 9, 121, 0.1);
+            color: #ee0979;
+            border: 2px solid #ee0979;
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Happy 3rd Year</h1>
+        <div class="years">Love Anniversary💞</div>
+        <div class="decorative-line"></div>
+        
+        <div class="quote">
+            "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
+        </div>
+        
+        <div class="message">
+            It's a 3 years of love,Forgive me for all the bad thing,I don't want to lose you. I hope that you never leave me alone...Please accept my apologies and I beg you that don't leave me.
+        </div>
+
+        <div class="question">
+            Let us begin with this journey once again! 💕
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-yes" id="yesBtn" onclick="sendResponse('yes')">Yes! ❤️</button>
+            <button class="btn btn-no" id="noBtn" onclick="sendResponse('no')">No 💔</button>
+        </div>
+
+        <div id="responseMessage" class="response-message"></div>
+
+        <div class="signature">
+            All my love is for you Mama ♡
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // ============================================
+        // CONFIGURATION
+        // Replace with your Formspree form endpoint
+        // ============================================
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgololez';
+        
+        // ============================================
+        // Send Response Function
+        // ============================================
+        async function sendResponse(answer) {
+            const responseDiv = document.getElementById('responseMessage');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Disable buttons
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+            
+            // Show loading
+            responseDiv.className = 'response-message show';
+            responseDiv.style.color = '#667eea';
+            responseDiv.style.background = 'rgba(103, 126, 234, 0.1)';
+            responseDiv.style.border = '2px solid #667eea';
+            responseDiv.innerHTML = 'Sending response<span class="loader"></span>';
+            
+            // Get timestamp
+            const now = new Date();
+            const timestamp = now.toLocaleString();
+            const date = now.toLocaleDateString();
+            const time = now.toLocaleTimeString();
+            
+            // Prepare email subject and message
+            const subject = answer === 'yes' 
+                ? '❤️ He Said YES! - 3rd Anniversary Response' 
+                : '💔 Anniversary Response - He Said No';
+            
+            const message = answer === 'yes'
+                ? `🎉 AMAZING NEWS! 🎉
+
+Your boyfriend just said YES to continuing this beautiful journey with you!
+
+✨ He responded on: ${date} at ${time}
+💕 His answer: YES! ❤️
+
+This is so exciting! He wants to keep building your future together. Three years down, forever to go! 🥰
+
+---
+Sent automatically from your 3rd Anniversary website`
+                : `💔 Anniversary Response
+
+Your boyfriend responded to the anniversary question.
+
+📅 Date: ${date}
+⏰ Time: ${time}
+💬 His answer: No
+
+---
+Sent automatically from your 3rd Anniversary website`;
+
+            // Prepare data for Formspree
+            const emailData = {
+                subject: subject,
+                answer: answer.toUpperCase(),
+                date: date,
+                time: time,
+                timestamp: timestamp,
+                message: message,
+                _replyto: 'noreply@anniversary.com',
+                _subject: subject
+            };
+
+            try {
+                // Send to Formspree
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(emailData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Success!
+                    if (answer === 'yes') {
+                        responseDiv.className = 'response-message response-success show';
+                        responseDiv.innerHTML = 'Love you mama😘<br>Be ready to accept my torcher 🤗❤️';
+                    } else {
+                        responseDiv.className = 'response-message response-error show';
+                        responseDiv.innerHTML = 'Hereafter I dont want disturb you.<br>Thank you 💔';
+                    }
+                } else {
+                    throw new Error(result.error || 'Failed to send');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                
+                // Show error
+                responseDiv.className = 'response-message response-error show';
+                responseDiv.innerHTML = '❌ Oops! Could not send the email.<br><small>Please make sure Formspree is configured correctly.</small>';
+                
+                // Re-enable buttons
+                yesBtn.disabled = false;
+                noBtn.disabled = false;
+            }
+        }
+
+        // Check configuration on load
+        window.onload = function() {
+            if (FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
+                console.warn('⚠️ SETUP REQUIRED: Please configure Formspree!');
+                console.warn('1. Go to https://formspree.io');
+                console.warn('2. Create a new form');
+                console.warn('3. Replace YOUR_FORM_ID in this file with your form ID');
+            }
+        };
+    </script>
+</body>
+</html>
